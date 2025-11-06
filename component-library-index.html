@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurora Component Library</title>
+  <style>
+    /* Component Library Index Styles */
+    .component-library-index {
+      min-height: 100vh;
+      background-color: #ffffff;
+      color: #1f2937;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .component-library-index__header {
+      background: linear-gradient(135deg, #6b46c1 0%, #4c1d95 100%);
+      color: #ffffff;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .component-library-index__title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .component-library-index__subtitle {
+      font-size: 1.125rem;
+      margin: 0;
+      opacity: 0.95;
+    }
+
+    .component-library-index__main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .component-library-index__section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 2rem;
+    }
+
+    .component-library-index__section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0 0 0.5rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    .component-library-index__section-description {
+      font-size: 1rem;
+      color: #6b7280;
+      margin: 0 0 2rem 0;
+    }
+
+    .component-library-index__component {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .component-library-index__component-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0 0 0.5rem 0;
+    }
+
+    .component-library-index__component-description {
+      font-size: 0.9375rem;
+      color: #6b7280;
+      margin: 0 0 1.5rem 0;
+    }
+
+    .component-library-index__component-example {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .component-library-index__example-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .component-library-index__example-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .component-library-index__example-group h4 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #374151;
+      margin: 0 0 0.75rem 0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .component-library-index__example-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .component-library-index__code-example {
+      background-color: #1f2937;
+      border-radius: 6px;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    .component-library-index__code-example pre {
+      margin: 0;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro',
+        monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: #e5e7eb;
+      white-space: pre;
+    }
+
+    .component-library-index__navigation {
+      background-color: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .component-library-index__navigation h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0 0 1rem 0;
+    }
+
+    .component-library-index__navigation ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .component-library-index__navigation li {
+      margin: 0;
+    }
+
+    .component-library-index__navigation a {
+      color: #6b46c1;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background-color 0.2s ease-in-out;
+    }
+
+    .component-library-index__navigation a:hover {
+      background-color: #f3f4f6;
+      text-decoration: underline;
+    }
+
+    /* Component Styles */
+    .aurora-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-weight: 500;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      text-align: center;
+      text-decoration: none;
+      white-space: nowrap;
+      position: relative;
+      outline: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      min-height: 44px;
+    }
+
+    .aurora-button:focus-visible {
+      outline: 2px solid #6b46c1;
+      outline-offset: 2px;
+    }
+
+    .aurora-button--primary {
+      background-color: #6b46c1;
+      color: #ffffff;
+    }
+
+    .aurora-button--primary:hover:not(:disabled) {
+      background-color: #5b21b6;
+    }
+
+    .aurora-button--secondary {
+      background-color: #f3f4f6;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+    }
+
+    .aurora-button--secondary:hover:not(:disabled) {
+      background-color: #e5e7eb;
+    }
+
+    .aurora-button--tertiary {
+      background-color: transparent;
+      color: #6b46c1;
+    }
+
+    .aurora-button--tertiary:hover:not(:disabled) {
+      background-color: #f3f4f6;
+    }
+
+    .aurora-button--small {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      min-height: 36px;
+    }
+
+    .aurora-button--large {
+      padding: 1rem 2rem;
+      font-size: 1.125rem;
+      min-height: 48px;
+    }
+
+    .aurora-button--full-width {
+      width: 100%;
+    }
+
+    .aurora-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .aurora-input-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .aurora-input-field-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .aurora-input__icon-left {
+      position: absolute;
+      left: 1rem;
+      z-index: 1;
+      color: #716A7F;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .aurora-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #1f2937;
+      transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+      outline: none;
+      box-sizing: border-box;
+      min-height: 44px;
+    }
+
+    .aurora-input--with-icon {
+      padding-left: 2.75rem;
+    }
+
+    .aurora-input:focus {
+      border-color: #6b46c1;
+      box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.1);
+    }
+
+    .aurora-input--error {
+      border-color: #dc2626;
+    }
+
+    .aurora-input--error:focus {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .aurora-input:disabled {
+      background-color: #f3f4f6;
+      color: #6b7280;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .aurora-input__error {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .aurora-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .aurora-label--required .aurora-label__asterisk {
+      color: #dc2626;
+      margin-left: 0.25rem;
+      font-weight: 600;
+    }
+
+    .aurora-link {
+      color: #2563eb;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s ease-in-out, text-decoration 0.2s ease-in-out;
+      display: inline-block;
+      outline: none;
+    }
+
+    .aurora-link:hover {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    .aurora-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .aurora-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .aurora-icon--small {
+      width: 14px;
+      height: 14px;
+    }
+
+    .aurora-icon--medium {
+      width: 16px;
+      height: 16px;
+    }
+
+    .aurora-icon--large {
+      width: 24px;
+      height: 24px;
+    }
+
+    .aurora-icon--caret-down {
+      margin-left: 0.25rem;
+    }
+
+    .aurora-card {
+      background-color: #ffffff;
+      border-radius: 4px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      min-height: 120px;
+    }
+
+    .aurora-card--bordered {
+      border: 1px solid #FAE6E8;
+    }
+
+    .aurora-card__title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #3B3451;
+      margin: 0 0 1rem 0;
+    }
+
+    .aurora-card__content {
+      width: 100%;
+      color: #3B3451;
+      font-size: 1rem;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .aurora-app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 2rem;
+      background-color: #110728;
+      color: #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      min-height: 60px;
+      gap: 1rem;
+    }
+
+    .aurora-app-header__left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .aurora-app-header__logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      background-color: #716A7F;
+      border-radius: 4px;
+      padding: 4px;
+    }
+
+    .aurora-app-header__app-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+    }
+
+    .aurora-app-header__center {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .aurora-app-header__search {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .aurora-app-header__right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .aurora-app-header__action {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 4px;
+      transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out;
+      outline: none;
+    }
+
+    .aurora-app-header__action:hover {
+      opacity: 0.8;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .aurora-app-header__action:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    .aurora-navigation-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 2rem;
+      background-color: #FDFCFB;
+      border-bottom: 1px solid #F8F7F4;
+      color: #3B3451;
+      min-height: 48px;
+    }
+
+    .aurora-navigation-bar__list {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 1.5rem;
+    }
+
+    .aurora-navigation-bar__item {
+      position: relative;
+    }
+
+    .aurora-navigation-bar__link {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: #3B3451;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      transition: color 0.2s ease-in-out;
+      outline: none;
+    }
+
+    .aurora-navigation-bar__link:hover {
+      color: #110728;
+    }
+
+    .aurora-navigation-bar__link:focus-visible {
+      outline: 2px solid #3B3451;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .aurora-navigation-bar__right {
+      display: flex;
+      align-items: center;
+    }
+
+    .aurora-navigation-bar__recently-used {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: #3B3451;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      transition: color 0.2s ease-in-out;
+      outline: none;
+    }
+
+    .aurora-navigation-bar__recently-used:hover {
+      color: #110728;
+    }
+
+    .aurora-navigation-bar__recently-used:focus-visible {
+      outline: 2px solid #3B3451;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .aurora-form-field {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+
+    .aurora-login-form {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .aurora-login-form__title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0 0 2rem 0;
+      text-align: center;
+    }
+
+    .aurora-login-form__submit {
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .aurora-login-form__forgot-password {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .aurora-split-layout {
+      display: flex;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .aurora-split-layout__left {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      width: 40%;
+      background: linear-gradient(180deg, #6b46c1 0%, #4c1d95 50%, #1e1b4b 100%);
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .aurora-split-layout__right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow-y: auto;
+      padding: 2rem;
+      box-sizing: border-box;
+      background-color: #f3f4f6;
+      width: 60%;
+    }
+
+    .aurora-login-page {
+      width: 100%;
+      height: 600px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .aurora-login-page .aurora-split-layout {
+      height: 100%;
+    }
+
+    /* Breadcrumb Styles */
+    .aurora-breadcrumb {
+      padding: 0.75rem 0;
+    }
+
+    .aurora-breadcrumb__list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0.5rem;
+    }
+
+    .aurora-breadcrumb__item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .aurora-breadcrumb__link {
+      color: #3B3451;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s ease-in-out;
+    }
+
+    .aurora-breadcrumb__link:hover {
+      color: #110728;
+      text-decoration: underline;
+    }
+
+    .aurora-breadcrumb__current {
+      color: #3B3451;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .aurora-breadcrumb__separator {
+      color: #716A7F;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      margin: 0 0.25rem;
+    }
+
+    /* ActionBar Styles */
+    .aurora-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #d1d5db;
+    }
+
+    .aurora-action-bar__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .aurora-action-bar__button {
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+    }
+
+    .aurora-action-bar__search {
+      flex-shrink: 0;
+      min-width: 200px;
+      max-width: 300px;
+    }
+
+    .aurora-action-bar__search-input {
+      width: 100%;
+    }
+
+    /* Accordion Styles */
+    .aurora-accordion {
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+    }
+
+    .aurora-accordion__header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1rem;
+      background-color: #f9fafb;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #3B3451;
+      transition: background-color 0.2s ease-in-out;
+      outline: none;
+    }
+
+    .aurora-accordion--pink .aurora-accordion__header {
+      background-color: #FAE6E8;
+    }
+
+    .aurora-accordion__header:hover {
+      background-color: #f3f4f6;
+    }
+
+    .aurora-accordion--pink .aurora-accordion__header:hover {
+      background-color: #F7CCD3;
+    }
+
+    .aurora-accordion__header:focus-visible {
+      outline: 2px solid #3B3451;
+      outline-offset: -2px;
+    }
+
+    .aurora-accordion__title {
+      flex: 1;
+    }
+
+    .aurora-accordion__icon {
+      flex-shrink: 0;
+      margin-left: 1rem;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .aurora-accordion--expanded .aurora-accordion__icon {
+      transform: rotate(180deg);
+    }
+
+    .aurora-accordion__content {
+      padding: 1.5rem;
+      background-color: #ffffff;
+      border-top: 1px solid #d1d5db;
+    }
+
+    /* TextArea Styles */
+    .aurora-textarea-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .aurora-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #1f2937;
+      transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+      outline: none;
+      box-sizing: border-box;
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.5;
+    }
+
+    .aurora-textarea:focus {
+      border-color: #6b46c1;
+      box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.1);
+    }
+
+    .aurora-textarea--error {
+      border-color: #dc2626;
+    }
+
+    .aurora-textarea--error:focus {
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+    }
+
+    .aurora-textarea__error {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Select Styles */
+    .aurora-select-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .aurora-select-field-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .aurora-select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.75rem 1rem;
+      padding-right: 2.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      background-color: #ffffff;
+      color: #1f2937;
+      transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+      outline: none;
+      box-sizing: border-box;
+      appearance: none;
+      background-image: none;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .aurora-select--with-icon {
+      padding-right: 4rem;
+    }
+
+    .aurora-select:focus {
+      border-color: #6b46c1;
+      box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.1);
+    }
+
+    .aurora-select__arrow {
+      position: absolute;
+      right: 1rem;
+      pointer-events: none;
+      color: #716A7F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .aurora-select--with-icon .aurora-select__arrow {
+      right: 2.5rem;
+    }
+
+    .aurora-select__icon-right {
+      position: absolute;
+      right: 1rem;
+      pointer-events: none;
+      color: #716A7F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* RadioButton Styles */
+    .aurora-radio-button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .aurora-radio-button__input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+      accent-color: #3B3451;
+      flex-shrink: 0;
+    }
+
+    .aurora-radio-button__label {
+      font-size: 0.9375rem;
+      color: #3B3451;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .aurora-radio-button__input:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .aurora-radio-button__input:disabled + .aurora-radio-button__label {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    /* RadioGroup Styles */
+    .aurora-radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .aurora-radio-group--horizontal {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* InputGroup Styles */
+    .aurora-input-group {
+      display: grid;
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    .aurora-input-group--two-column {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .aurora-input-group--three-column {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .aurora-input-group__left,
+    .aurora-input-group__middle,
+    .aurora-input-group__right {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Table Styles */
+    .aurora-table {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+
+    .aurora-table__container {
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 600px;
+    }
+
+    .aurora-table__table {
+      width: 100%;
+      border-collapse: collapse;
+      border-spacing: 0;
+    }
+
+    .aurora-table__thead {
+      background-color: #f9fafb;
+      border-bottom: 2px solid #d1d5db;
+    }
+
+    .aurora-table__tr {
+      border-bottom: 1px solid #d1d5db;
+    }
+
+    .aurora-table__tr:last-child {
+      border-bottom: none;
+    }
+
+    .aurora-table__th {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #3B3451;
+      white-space: nowrap;
+    }
+
+    .aurora-table__th--center {
+      text-align: center;
+    }
+
+    .aurora-table__th--right {
+      text-align: right;
+    }
+
+    .aurora-table__th--sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .aurora-table__th--sortable:hover {
+      background-color: #f3f4f6;
+    }
+
+    .aurora-table__sort-button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      outline: none;
+    }
+
+    .aurora-table__sort-button:focus-visible {
+      outline: 2px solid #3B3451;
+      outline-offset: -2px;
+      border-radius: 2px;
+    }
+
+    .aurora-table__sort-label {
+      flex: 1;
+    }
+
+    .aurora-table__sort-icon {
+      flex-shrink: 0;
+      color: #716A7F;
+      transition: color 0.2s ease-in-out;
+    }
+
+    .aurora-table__sort-icon--inactive {
+      opacity: 0.4;
+    }
+
+    .aurora-table__th--sorted .aurora-table__sort-icon {
+      color: #3B3451;
+      opacity: 1;
+    }
+
+    .aurora-table__header-label {
+      display: block;
+    }
+
+    .aurora-table__tbody {
+      background-color: #ffffff;
+    }
+
+    .aurora-table__tbody .aurora-table__tr:hover {
+      background-color: #f9fafb;
+    }
+
+    .aurora-table__td {
+      padding: 0.75rem 1rem;
+      font-size: 0.9375rem;
+      color: #3B3451;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .aurora-table__td--center {
+      text-align: center;
+    }
+
+    .aurora-table__td--right {
+      text-align: right;
+    }
+
+    .aurora-table__empty-state {
+      padding: 3rem 2rem;
+      text-align: center;
+      color: #716A7F;
+    }
+
+    .aurora-table__empty-state p {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .component-library-index__header {
+        padding: 2rem 1rem;
+      }
+
+      .component-library-index__title {
+        font-size: 2rem;
+      }
+
+      .component-library-index__subtitle {
+        font-size: 1rem;
+      }
+
+      .component-library-index__main {
+        padding: 1rem;
+      }
+
+      .component-library-index__component {
+        padding: 1.5rem;
+      }
+
+      .component-library-index__example-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .component-library-index__navigation ul {
+        flex-direction: column;
+      }
+
+      .aurora-split-layout {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .aurora-split-layout__left,
+      .aurora-split-layout__right {
+        width: 100% !important;
+      }
+
+      .aurora-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .aurora-action-bar__actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .aurora-action-bar__search {
+        width: 100%;
+        max-width: none;
+      }
+
+      .aurora-input-group--two-column,
+      .aurora-input-group--three-column {
+        grid-template-columns: 1fr;
+      }
+
+      .aurora-table__container {
+        max-height: 400px;
+      }
+
+      .aurora-table__th,
+      .aurora-table__td {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="component-library-index">
+    <header class="component-library-index__header">
+      <h1 class="component-library-index__title">Aurora Component Library</h1>
+      <p class="component-library-index__subtitle">
+        A comprehensive React component library with WCAG 2.2 Level AA compliance
+      </p>
+    </header>
+
+    <main class="component-library-index__main">
+      <!-- Base Components Section -->
+      <section class="component-library-index__section" id="base-components">
+        <h2 class="component-library-index__section-title">Base Components</h2>
+        <p class="component-library-index__section-description">
+          Fundamental building blocks that can be used throughout the application
+        </p>
+
+        <!-- Button Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">Button</h3>
+          <p class="component-library-index__component-description">
+            Accessible button with multiple variants, sizes, and states.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Variants</h4>
+              <div class="component-library-index__example-row">
+                <button class="aurora-button aurora-button--primary">Primary Button</button>
+                <button class="aurora-button aurora-button--secondary">Secondary Button</button>
+                <button class="aurora-button aurora-button--tertiary">Tertiary Button</button>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Sizes</h4>
+              <div class="component-library-index__example-row">
+                <button class="aurora-button aurora-button--primary aurora-button--small">Small</button>
+                <button class="aurora-button aurora-button--primary">Medium</button>
+                <button class="aurora-button aurora-button--primary aurora-button--large">Large</button>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>States</h4>
+              <div class="component-library-index__example-row">
+                <button class="aurora-button aurora-button--primary">Normal</button>
+                <button class="aurora-button aurora-button--primary" disabled>Disabled</button>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Full Width</h4>
+              <button class="aurora-button aurora-button--primary aurora-button--full-width">Full Width Button</button>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;Button variant="primary" size="medium" fullWidth&gt;
+  Sign In
+&lt;/Button&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Input Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">Input</h3>
+          <p class="component-library-index__component-description">
+            Text input field with validation and error states.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Basic Input</h4>
+              <input type="text" class="aurora-input" placeholder="Enter text here">
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Input with Icon</h4>
+              <div class="aurora-input-wrapper">
+                <div class="aurora-input-field-container">
+                  <span class="aurora-input__icon-left" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7 12C9.76142 12 12 9.76142 12 7C12 4.23858 9.76142 2 7 2C4.23858 2 2 4.23858 2 7C2 9.76142 4.23858 12 7 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M14 14L10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <input type="search" class="aurora-input aurora-input--with-icon" placeholder="Search">
+                </div>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Password Input</h4>
+              <input type="password" class="aurora-input" placeholder="Enter password">
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Error State</h4>
+              <input type="text" class="aurora-input aurora-input--error" placeholder="This field has an error">
+              <div class="aurora-input__error">This field is required</div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Disabled State</h4>
+              <input type="text" class="aurora-input" placeholder="Disabled input" disabled>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;Input
+  type="text"
+  placeholder="Enter your email"
+  error={errors.email}
+  touched={touched.email}
+/&gt;
+
+&lt;Input
+  type="search"
+  placeholder="Search"
+  iconLeft={&lt;Icon name="search" /&gt;}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Label Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">Label</h3>
+          <p class="component-library-index__component-description">
+            Form label with required field indicator.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Optional Label</h4>
+              <label class="aurora-label" for="optional-input">Optional Field</label>
+              <input id="optional-input" type="text" class="aurora-input">
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Required Label</h4>
+              <label class="aurora-label aurora-label--required" for="required-input">
+                Required Field<span class="aurora-label__asterisk">*</span>
+              </label>
+              <input id="required-input" type="text" class="aurora-input">
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;Label htmlFor="email" required&gt;
+  Email Address
+&lt;/Label&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Link Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">Link</h3>
+          <p class="component-library-index__component-description">
+            Accessible link component with proper navigation handling.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Default Link</h4>
+              <a href="#example" class="aurora-link">Example Link</a>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>External Link</h4>
+              <a href="https://example.com" class="aurora-link" target="_blank" rel="noopener noreferrer">
+                External Link (opens in new tab)
+              </a>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;Link href="/forgot-password"&gt;
+  Forget your password?
+&lt;/Link&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Icon Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">Icon</h3>
+          <p class="component-library-index__component-description">
+            Generic icon component for displaying various icons throughout the application.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Available Icons</h4>
+              <div class="component-library-index__example-row">
+                <span class="aurora-icon aurora-icon--medium">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 12C9.76142 12 12 9.76142 12 7C12 4.23858 9.76142 2 7 2C4.23858 2 2 4.23858 2 7C2 9.76142 4.23858 12 7 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 14L10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="aurora-icon aurora-icon--medium">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M8 11.5V11.5C8.82843 11.5 9.5 10.8284 9.5 10C9.5 9.17157 8.82843 8.5 8 8.5C7.17157 8.5 6.5 9.17157 6.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    <circle cx="8" cy="5.5" r="0.5" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="aurora-icon aurora-icon--medium">
+                  <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="16" height="12" fill="#012169"/>
+                    <path d="M0 0L16 12M16 0L0 12" stroke="white" stroke-width="2"/>
+                    <path d="M0 0L16 12M16 0L0 12" stroke="#C8102E" stroke-width="1.2"/>
+                    <rect x="0" y="5" width="16" height="2" fill="white"/>
+                    <rect x="0" y="5" width="16" height="1.2" fill="#C8102E"/>
+                    <rect x="7" y="0" width="2" height="12" fill="white"/>
+                    <rect x="7.4" y="0" width="1.2" height="12" fill="#C8102E"/>
+                  </svg>
+                </span>
+                <span class="aurora-icon aurora-icon--medium">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M3 13C3 10.7909 5.23858 9 8 9C10.7614 9 13 10.7909 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="aurora-icon aurora-icon--small aurora-icon--caret-down">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="aurora-icon aurora-icon--large">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="6" height="6" rx="1" fill="currentColor"/>
+                    <rect x="10" y="2" width="6" height="6" rx="1" fill="currentColor"/>
+                    <rect x="2" y="10" width="6" height="6" rx="1" fill="currentColor"/>
+                    <rect x="10" y="10" width="6" height="6" rx="1" fill="currentColor"/>
+                    <rect x="18" y="2" width="4" height="4" rx="1" fill="currentColor"/>
+                    <rect x="18" y="8" width="4" height="4" rx="1" fill="currentColor"/>
+                    <rect x="18" y="14" width="4" height="4" rx="1" fill="currentColor"/>
+                    <rect x="18" y="20" width="4" height="4" rx="1" fill="currentColor"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Sizes</h4>
+              <div class="component-library-index__example-row">
+                <span class="aurora-icon aurora-icon--small">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 12C9.76142 12 12 9.76142 12 7C12 4.23858 9.76142 2 7 2C4.23858 2 2 4.23858 2 7C2 9.76142 4.23858 12 7 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 14L10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="aurora-icon aurora-icon--medium">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 12C9.76142 12 12 9.76142 12 7C12 4.23858 9.76142 2 7 2C4.23858 2 2 4.23858 2 7C2 9.76142 4.23858 12 7 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 14L10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="aurora-icon aurora-icon--large">
+                  <svg width="24" height="24" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 12C9.76142 12 12 9.76142 12 7C12 4.23858 9.76142 2 7 2C4.23858 2 2 4.23858 2 7C2 9.76142 4.23858 12 7 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14 14L10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;Icon name="search" size="medium" /&gt;
+&lt;Icon name="user" /&gt;
+&lt;Icon name="caret-down" size="small" /&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Card Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">Card</h3>
+          <p class="component-library-index__component-description">
+            Container component for grouping related content with customizable border.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Basic Card</h4>
+              <div class="aurora-card aurora-card--bordered">
+                <h3 class="aurora-card__title">Card Title</h3>
+                <div class="aurora-card__content">Card content goes here</div>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Card without Border</h4>
+              <div class="aurora-card">
+                <div class="aurora-card__content">Card without border</div>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Card Grid Example</h4>
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <div class="aurora-card aurora-card--bordered">
+                  <div class="aurora-card__content">requires immediate attention</div>
+                </div>
+                <div class="aurora-card aurora-card--bordered">
+                  <div class="aurora-card__content">previous items worked on</div>
+                </div>
+                <div class="aurora-card aurora-card--bordered" style="grid-column: 1 / -1;">
+                  <div class="aurora-card__content">monitors</div>
+                </div>
+                <div class="aurora-card aurora-card--bordered" style="grid-column: 1 / -1;">
+                  <div class="aurora-card__content">reports</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;Card title="Card Title"&gt;
+  Card content
+&lt;/Card&gt;
+
+&lt;Card hasBorder={false}&gt;
+  Card without border
+&lt;/Card&gt;</pre>
+          </div>
+        </div>
+
+        <!-- TextArea Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">TextArea</h3>
+          <p class="component-library-index__component-description">
+            Multi-line text input for longer content.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Basic TextArea</h4>
+              <textarea class="aurora-textarea" placeholder="Enter description" rows="4"></textarea>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>TextArea with Error</h4>
+              <textarea class="aurora-textarea aurora-textarea--error" placeholder="This field has an error" rows="4"></textarea>
+              <div class="aurora-textarea__error">Description is required</div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;TextArea
+  placeholder="Enter description"
+  rows={4}
+  error={errors.description}
+  touched={touched.description}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Select Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">Select</h3>
+          <p class="component-library-index__component-description">
+            Dropdown select with options and optional calendar icon.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Basic Select</h4>
+              <div class="aurora-select-wrapper">
+                <div class="aurora-select-field-container">
+                  <select class="aurora-select">
+                    <option value="">Select an option</option>
+                    <option value="option1">Option 1</option>
+                    <option value="option2">Option 2</option>
+                    <option value="option3">Option 3</option>
+                  </select>
+                  <span class="aurora-select__arrow" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Select with Calendar Icon</h4>
+              <div class="aurora-select-wrapper">
+                <div class="aurora-select-field-container">
+                  <select class="aurora-select aurora-select--with-icon">
+                    <option value="value1">Value 1</option>
+                    <option value="value2">Value 2</option>
+                  </select>
+                  <span class="aurora-select__icon-right" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="2" y="3" width="12" height="11" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                      <path d="M5 1V3M11 1V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <path d="M2 6H14" stroke="currentColor" stroke-width="1.5"/>
+                      <circle cx="6" cy="9" r="0.5" fill="currentColor"/>
+                      <circle cx="8" cy="9" r="0.5" fill="currentColor"/>
+                      <circle cx="10" cy="9" r="0.5" fill="currentColor"/>
+                      <circle cx="6" cy="12" r="0.5" fill="currentColor"/>
+                      <circle cx="8" cy="12" r="0.5" fill="currentColor"/>
+                    </svg>
+                  </span>
+                  <span class="aurora-select__arrow" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;Select
+  options={[
+    { value: 'option1', label: 'Option 1' },
+    { value: 'option2', label: 'Option 2' },
+  ]}
+  iconRight={&lt;Icon name="calendar" /&gt;}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- RadioButton and RadioGroup Components -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">RadioButton &amp; RadioGroup</h3>
+          <p class="component-library-index__component-description">
+            Radio button components for single selection from a group.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>RadioGroup - Vertical</h4>
+              <div class="aurora-radio-group">
+                <div class="aurora-radio-button">
+                  <input type="radio" id="radio-sensitive" name="example-radio" value="sensitive" class="aurora-radio-button__input">
+                  <label for="radio-sensitive" class="aurora-radio-button__label">Sensitive</label>
+                </div>
+                <div class="aurora-radio-button">
+                  <input type="radio" id="radio-disable-manual" name="example-radio" value="disable-manual" class="aurora-radio-button__input">
+                  <label for="radio-disable-manual" class="aurora-radio-button__label">Disable manual creation</label>
+                </div>
+                <div class="aurora-radio-button">
+                  <input type="radio" id="radio-disable-object" name="example-radio" value="disable-object" class="aurora-radio-button__input">
+                  <label for="radio-disable-object" class="aurora-radio-button__label">Disable object creation</label>
+                </div>
+                <div class="aurora-radio-button">
+                  <input type="radio" id="radio-concurrent" name="example-radio" value="concurrent" class="aurora-radio-button__input">
+                  <label for="radio-concurrent" class="aurora-radio-button__label">Allow concurrent editing</label>
+                </div>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>RadioGroup - Horizontal</h4>
+              <div class="aurora-radio-group aurora-radio-group--horizontal">
+                <div class="aurora-radio-button">
+                  <input type="radio" id="radio-opt1" name="example-radio-horizontal" value="opt1" class="aurora-radio-button__input">
+                  <label for="radio-opt1" class="aurora-radio-button__label">Option 1</label>
+                </div>
+                <div class="aurora-radio-button">
+                  <input type="radio" id="radio-opt2" name="example-radio-horizontal" value="opt2" class="aurora-radio-button__input">
+                  <label for="radio-opt2" class="aurora-radio-button__label">Option 2</label>
+                </div>
+                <div class="aurora-radio-button">
+                  <input type="radio" id="radio-opt3" name="example-radio-horizontal" value="opt3" class="aurora-radio-button__input">
+                  <label for="radio-opt3" class="aurora-radio-button__label">Option 3</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;RadioGroup
+  name="radio-group"
+  options={[
+    { label: 'Option 1', value: 'opt1' },
+    { label: 'Option 2', value: 'opt2' },
+  ]}
+  value={selectedValue}
+  onChange={handleChange}
+/&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Components Section -->
+      <section class="component-library-index__section" id="form-components">
+        <h2 class="component-library-index__section-title">Form Components</h2>
+        <p class="component-library-index__section-description">
+          Higher-level components for building forms
+        </p>
+
+        <!-- FormField Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">FormField</h3>
+          <p class="component-library-index__component-description">
+            Combines Label and Input with proper accessibility.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Basic FormField</h4>
+              <div class="aurora-form-field">
+                <label class="aurora-label aurora-label--required" for="form-email">
+                  Email Address<span class="aurora-label__asterisk">*</span>
+                </label>
+                <input id="form-email" type="email" class="aurora-input" placeholder="Enter your email">
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>FormField with Error</h4>
+              <div class="aurora-form-field">
+                <label class="aurora-label aurora-label--required" for="form-userid">
+                  User ID<span class="aurora-label__asterisk">*</span>
+                </label>
+                <input id="form-userid" type="text" class="aurora-input aurora-input--error" placeholder="Enter user ID">
+                <div class="aurora-input__error">User ID is required</div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;FormField
+  label="Email / User ID"
+  required
+  inputProps={{
+    type: 'text',
+    value: email,
+    onChange: handleEmailChange,
+  }}
+  error={errors.email}
+  touched={touched.email}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- LoginForm Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">LoginForm</h3>
+          <p class="component-library-index__component-description">
+            Complete login form with validation and error handling.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <div style="max-width: 400px; width: 100%;">
+                <div class="aurora-login-form">
+                  <h1 class="aurora-login-form__title">Welcome to Aurora</h1>
+                  <div class="aurora-form-field">
+                    <label class="aurora-label aurora-label--required" for="login-userid">
+                      Email / User ID<span class="aurora-label__asterisk">*</span>
+                    </label>
+                    <input id="login-userid" type="text" class="aurora-input" placeholder="Enter your email or user ID">
+                  </div>
+                  <div class="aurora-form-field">
+                    <label class="aurora-label aurora-label--required" for="login-password">
+                      Password<span class="aurora-label__asterisk">*</span>
+                    </label>
+                    <input id="login-password" type="password" class="aurora-input" placeholder="Enter your password">
+                  </div>
+                  <button class="aurora-button aurora-button--primary aurora-button--full-width aurora-login-form__submit">
+                    Sign In
+                  </button>
+                  <div class="aurora-login-form__forgot-password">
+                    <a href="#" class="aurora-link">Forget your password?</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;LoginForm
+  onSubmit={handleLogin}
+  isLoading={isLoading}
+  error={loginError}
+  onForgotPassword={handleForgotPassword}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- InputGroup Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">InputGroup</h3>
+          <p class="component-library-index__component-description">
+            Layout component for organizing form inputs in columns.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Two Column Layout</h4>
+              <div class="aurora-input-group aurora-input-group--two-column">
+                <div class="aurora-input-group__left">
+                  <div class="aurora-form-field">
+                    <label class="aurora-label" for="input-id">ID</label>
+                    <input id="input-id" type="text" class="aurora-input" placeholder="Nnnnnnnn">
+                  </div>
+                  <div class="aurora-form-field">
+                    <label class="aurora-label" for="input-name">Name</label>
+                    <input id="input-name" type="text" class="aurora-input" placeholder="input field">
+                  </div>
+                </div>
+                <div class="aurora-input-group__right">
+                  <div class="aurora-form-field">
+                    <label class="aurora-label" for="input-type">Type</label>
+                    <input id="input-type" type="text" class="aurora-input" value="Document" readonly>
+                  </div>
+                  <div class="aurora-form-field">
+                    <label class="aurora-label" for="input-desc">Description</label>
+                    <input id="input-desc" type="text" class="aurora-input" placeholder="input field">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Three Column Layout</h4>
+              <div class="aurora-input-group aurora-input-group--three-column">
+                <div class="aurora-input-group__left">
+                  <div class="aurora-form-field">
+                    <label class="aurora-label" for="input-left">Left Column</label>
+                    <input id="input-left" type="text" class="aurora-input" placeholder="Input 1">
+                  </div>
+                </div>
+                <div class="aurora-input-group__middle">
+                  <div class="aurora-form-field">
+                    <label class="aurora-label" for="input-middle">Middle Column</label>
+                    <input id="input-middle" type="text" class="aurora-input" placeholder="Input 2">
+                  </div>
+                </div>
+                <div class="aurora-input-group__right">
+                  <div class="aurora-form-field">
+                    <label class="aurora-label" for="input-right">Right Column</label>
+                    <input id="input-right" type="text" class="aurora-input" placeholder="Input 3">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;InputGroup
+  leftColumn={&lt;FormField label="ID" inputProps={{ type: 'text' }} /&gt;}
+  rightColumn={&lt;FormField label="Name" inputProps={{ type: 'text' }} /&gt;}
+/&gt;
+
+&lt;InputGroup
+  variant="three-column"
+  leftColumn={&lt;FormField ... /&gt;}
+  middleColumn={&lt;FormField ... /&gt;}
+  rightColumn={&lt;FormField ... /&gt;}
+/&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layout Components Section -->
+      <section class="component-library-index__section" id="layout-components">
+        <h2 class="component-library-index__section-title">Layout Components</h2>
+        <p class="component-library-index__section-description">
+          Components for page structure and layout
+        </p>
+
+        <!-- SplitLayout Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">SplitLayout</h3>
+          <p class="component-library-index__component-description">
+            Two-column layout for split-screen designs.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <div class="aurora-split-layout">
+                <div class="aurora-split-layout__left">
+                  Left Section
+                </div>
+                <div class="aurora-split-layout__right">
+                  <h4>Right Section</h4>
+                  <p>Content area for forms or other content</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;SplitLayout
+  leftContent={&lt;div&gt;Left section&lt;/div&gt;}
+  rightContent={&lt;div&gt;Right section&lt;/div&gt;}
+  leftWidth={40}
+  rightWidth={60}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- LoginPage Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">LoginPage</h3>
+          <p class="component-library-index__component-description">
+            Complete login page with split layout and decorative background.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <div class="aurora-login-page">
+                <div class="aurora-split-layout">
+                  <div class="aurora-split-layout__left">
+                    <!-- Decorative gradient background -->
+                  </div>
+                  <div class="aurora-split-layout__right">
+                    <div class="aurora-login-form">
+                      <h1 class="aurora-login-form__title">Welcome to Aurora</h1>
+                      <div class="aurora-form-field">
+                        <label class="aurora-label aurora-label--required" for="login-page-userid">
+                          Email / User ID<span class="aurora-label__asterisk">*</span>
+                        </label>
+                        <input id="login-page-userid" type="text" class="aurora-input" placeholder="Enter your email or user ID">
+                      </div>
+                      <div class="aurora-form-field">
+                        <label class="aurora-label aurora-label--required" for="login-page-password">
+                          Password<span class="aurora-label__asterisk">*</span>
+                        </label>
+                        <input id="login-page-password" type="password" class="aurora-input" placeholder="Enter your password">
+                      </div>
+                      <button class="aurora-button aurora-button--primary aurora-button--full-width aurora-login-form__submit">
+                        Sign In
+                      </button>
+                      <div class="aurora-login-form__forgot-password">
+                        <a href="#" class="aurora-link">Forget your password?</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;LoginPage
+  onSubmit={handleLogin}
+  isLoading={isLoading}
+  error={loginError}
+  onForgotPassword={handleForgotPassword}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- AppHeader Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">AppHeader</h3>
+          <p class="component-library-index__component-description">
+            Main application header with logo, search, and action icons.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <div style="border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden;">
+                <header class="aurora-app-header">
+                  <div class="aurora-app-header__left">
+                    <div class="aurora-app-header__logo">
+                      <span class="aurora-icon aurora-icon--large">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="2" y="2" width="6" height="6" rx="1" fill="currentColor"/>
+                          <rect x="10" y="2" width="6" height="6" rx="1" fill="currentColor"/>
+                          <rect x="2" y="10" width="6" height="6" rx="1" fill="currentColor"/>
+                          <rect x="10" y="10" width="6" height="6" rx="1" fill="currentColor"/>
+                          <rect x="18" y="2" width="4" height="4" rx="1" fill="currentColor"/>
+                          <rect x="18" y="8" width="4" height="4" rx="1" fill="currentColor"/>
+                          <rect x="18" y="14" width="4" height="4" rx="1" fill="currentColor"/>
+                          <rect x="18" y="20" width="4" height="4" rx="1" fill="currentColor"/>
+                        </svg>
+                      </span>
+                    </div>
+                    <span class="aurora-app-header__app-name">AURORA</span>
+                  </div>
+                  <div class="aurora-app-header__center">
+                    <div class="aurora-input-wrapper">
+                      <div class="aurora-input-field-container">
+                        <span class="aurora-input__icon-left" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 12C9.76142 12 12 9.76142 12 7C12 4.23858 9.76142 2 7 2C4.23858 2 2 4.23858 2 7C2 9.76142 4.23858 12 7 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 14L10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                        <input type="search" class="aurora-input aurora-input--with-icon" placeholder="Search" style="background-color: #ffffff; color: #110728;">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="aurora-app-header__right">
+                    <button type="button" class="aurora-app-header__action" aria-label="Help">
+                      <span class="aurora-icon aurora-icon--medium">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+                          <path d="M8 11.5V11.5C8.82843 11.5 9.5 10.8284 9.5 10C9.5 9.17157 8.82843 8.5 8 8.5C7.17157 8.5 6.5 9.17157 6.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                          <circle cx="8" cy="5.5" r="0.5" fill="currentColor"/>
+                        </svg>
+                      </span>
+                    </button>
+                    <button type="button" class="aurora-app-header__action" aria-label="Select language">
+                      <span class="aurora-icon aurora-icon--medium">
+                        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect width="16" height="12" fill="#012169"/>
+                          <path d="M0 0L16 12M16 0L0 12" stroke="white" stroke-width="2"/>
+                          <path d="M0 0L16 12M16 0L0 12" stroke="#C8102E" stroke-width="1.2"/>
+                          <rect x="0" y="5" width="16" height="2" fill="white"/>
+                          <rect x="0" y="5" width="16" height="1.2" fill="#C8102E"/>
+                          <rect x="7" y="0" width="2" height="12" fill="white"/>
+                          <rect x="7.4" y="0" width="1.2" height="12" fill="#C8102E"/>
+                        </svg>
+                      </span>
+                      <span class="aurora-icon aurora-icon--small aurora-icon--caret-down">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                    </button>
+                    <button type="button" class="aurora-app-header__action" aria-label="User profile">
+                      <span class="aurora-icon aurora-icon--medium">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.5"/>
+                          <path d="M3 13C3 10.7909 5.23858 9 8 9C10.7614 9 13 10.7909 13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <span class="aurora-icon aurora-icon--small aurora-icon--caret-down">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </header>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;AppHeader
+  appName="AURORA"
+  searchValue={searchValue}
+  onSearchChange={handleSearchChange}
+  onHelpClick={handleHelpClick}
+  onLanguageSelect={handleLanguageSelect}
+  onUserProfileClick={handleUserProfileClick}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- NavigationBar Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">NavigationBar</h3>
+          <p class="component-library-index__component-description">
+            Secondary navigation bar below AppHeader with menu items and dropdown indicators.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <div style="border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden;">
+                <nav class="aurora-navigation-bar">
+                  <ul class="aurora-navigation-bar__list">
+                    <li class="aurora-navigation-bar__item">
+                      <a href="#" class="aurora-navigation-bar__link">
+                        Solutions
+                        <span class="aurora-icon aurora-icon--small aurora-icon--caret-down">
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                      </a>
+                    </li>
+                    <li class="aurora-navigation-bar__item">
+                      <a href="#" class="aurora-navigation-bar__link">
+                        Configuration
+                        <span class="aurora-icon aurora-icon--small aurora-icon--caret-down">
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                      </a>
+                    </li>
+                    <li class="aurora-navigation-bar__item">
+                      <a href="#" class="aurora-navigation-bar__link">
+                        Actions
+                        <span class="aurora-icon aurora-icon--small aurora-icon--caret-down">
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                      </a>
+                    </li>
+                    <li class="aurora-navigation-bar__item">
+                      <a href="#" class="aurora-navigation-bar__link">
+                        Custom Code
+                        <span class="aurora-icon aurora-icon--small aurora-icon--caret-down">
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                      </a>
+                    </li>
+                    <li class="aurora-navigation-bar__item">
+                      <a href="#" class="aurora-navigation-bar__link">
+                        Monitoring
+                        <span class="aurora-icon aurora-icon--small aurora-icon--caret-down">
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                      </a>
+                    </li>
+                    <li class="aurora-navigation-bar__item">
+                      <a href="#" class="aurora-navigation-bar__link">
+                        Settings
+                        <span class="aurora-icon aurora-icon--small aurora-icon--caret-down">
+                          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                      </a>
+                    </li>
+                  </ul>
+                  <div class="aurora-navigation-bar__right">
+                    <a href="#" class="aurora-navigation-bar__recently-used">
+                      Recently Used
+                      <span class="aurora-icon aurora-icon--small aurora-icon--caret-down">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </nav>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;NavigationBar
+  navItems={[
+    { label: 'Solutions', hasDropdown: true },
+    { label: 'Configuration', hasDropdown: true },
+    { label: 'Actions', hasDropdown: true },
+  ]}
+  onRecentlyUsedClick={handleRecentlyUsedClick}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Breadcrumb Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">Breadcrumb</h3>
+          <p class="component-library-index__component-description">
+            Navigation breadcrumb trail showing current page location.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Basic Breadcrumb</h4>
+              <nav class="aurora-breadcrumb" aria-label="Breadcrumb navigation">
+                <ol class="aurora-breadcrumb__list">
+                  <li class="aurora-breadcrumb__item">
+                    <a href="#" class="aurora-breadcrumb__link">Home</a>
+                    <span class="aurora-breadcrumb__separator" aria-hidden="true">&gt;</span>
+                  </li>
+                  <li class="aurora-breadcrumb__item">
+                    <a href="#" class="aurora-breadcrumb__link">Configuration</a>
+                    <span class="aurora-breadcrumb__separator" aria-hidden="true">&gt;</span>
+                  </li>
+                  <li class="aurora-breadcrumb__item">
+                    <a href="#" class="aurora-breadcrumb__link">Document Categories</a>
+                    <span class="aurora-breadcrumb__separator" aria-hidden="true">&gt;</span>
+                  </li>
+                  <li class="aurora-breadcrumb__item">
+                    <a href="#" class="aurora-breadcrumb__link">Charts</a>
+                    <span class="aurora-breadcrumb__separator" aria-hidden="true">&gt;</span>
+                  </li>
+                  <li class="aurora-breadcrumb__item">
+                    <span class="aurora-breadcrumb__current" aria-current="page">Category</span>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;Breadcrumb
+  items={[
+    { label: 'Home', href: '/home' },
+    { label: 'Configuration', href: '/config' },
+    { label: 'Category' },
+  ]}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- ActionBar Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">ActionBar</h3>
+          <p class="component-library-index__component-description">
+            Toolbar with action buttons and optional search input.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>ActionBar with Buttons</h4>
+              <div style="border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; padding: 0.5rem;">
+                <div class="aurora-action-bar">
+                  <div class="aurora-action-bar__actions">
+                    <button class="aurora-button aurora-button--tertiary aurora-action-bar__button">New</button>
+                    <button class="aurora-button aurora-button--tertiary aurora-action-bar__button">Edit</button>
+                    <button class="aurora-button aurora-button--tertiary aurora-action-bar__button">Copy</button>
+                    <button class="aurora-button aurora-button--tertiary aurora-action-bar__button">Delete</button>
+                    <button class="aurora-button aurora-button--primary aurora-action-bar__button">Save</button>
+                    <button class="aurora-button aurora-button--tertiary aurora-action-bar__button">Export</button>
+                    <button class="aurora-button aurora-button--tertiary aurora-action-bar__button">Print</button>
+                    <button class="aurora-button aurora-button--tertiary aurora-action-bar__button">Notes</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>ActionBar with Search</h4>
+              <div style="border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; padding: 0.5rem;">
+                <div class="aurora-action-bar">
+                  <div class="aurora-action-bar__actions">
+                    <button class="aurora-button aurora-button--tertiary aurora-action-bar__button">New</button>
+                    <button class="aurora-button aurora-button--tertiary aurora-action-bar__button">Edit</button>
+                    <button class="aurora-button aurora-button--primary aurora-action-bar__button">Save</button>
+                  </div>
+                  <div class="aurora-action-bar__search">
+                    <div class="aurora-input-wrapper">
+                      <div class="aurora-input-field-container">
+                        <span class="aurora-input__icon-left" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 12C9.76142 12 12 9.76142 12 7C12 4.23858 9.76142 2 7 2C4.23858 2 2 4.23858 2 7C2 9.76142 4.23858 12 7 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 14L10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </span>
+                        <input type="search" class="aurora-input aurora-input--with-icon aurora-action-bar__search-input" placeholder="Search">
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;ActionBar
+  actions={[
+    { label: 'New', onClick: handleNew },
+    { label: 'Edit', onClick: handleEdit },
+    { label: 'Save', variant: 'primary', onClick: handleSave },
+  ]}
+  showSearch
+  searchValue={searchValue}
+  onSearchChange={handleSearchChange}
+/&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Accordion Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">Accordion</h3>
+          <p class="component-library-index__component-description">
+            Collapsible section with expand/collapse functionality.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Basic Accordion</h4>
+              <div style="max-width: 600px;">
+                <div class="aurora-accordion aurora-accordion--expanded aurora-accordion--pink">
+                  <button type="button" class="aurora-accordion__header" aria-expanded="true">
+                    <span class="aurora-accordion__title">1. Get Started</span>
+                    <span class="aurora-accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 10L8 6L4 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="aurora-accordion__content">
+                    <p>This is the content of the Get Started section.</p>
+                    <div class="aurora-form-field">
+                      <label class="aurora-label" for="accordion-id">ID</label>
+                      <input id="accordion-id" type="text" class="aurora-input" placeholder="Nnnnnnnn">
+                    </div>
+                  </div>
+                </div>
+                <div class="aurora-accordion aurora-accordion--expanded aurora-accordion--pink">
+                  <button type="button" class="aurora-accordion__header" aria-expanded="true">
+                    <span class="aurora-accordion__title">2. Essentials</span>
+                    <span class="aurora-accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 10L8 6L4 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                  </button>
+                  <div class="aurora-accordion__content">
+                    <p>This is the content of the Essentials section.</p>
+                  </div>
+                </div>
+                <div class="aurora-accordion">
+                  <button type="button" class="aurora-accordion__header" aria-expanded="false">
+                    <span class="aurora-accordion__title">Configuration: Properties</span>
+                    <span class="aurora-accordion__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;Accordion title="1. Get Started" defaultExpanded variant="pink"&gt;
+  &lt;FormField label="ID" inputProps={{ type: 'text' }} /&gt;
+  &lt;FormField label="Name" inputProps={{ type: 'text' }} /&gt;
+&lt;/Accordion&gt;
+
+&lt;Accordion title="Configuration: Properties"&gt;
+  &lt;p&gt;Collapsed content&lt;/p&gt;
+&lt;/Accordion&gt;</pre>
+          </div>
+        </div>
+
+        <!-- Table Component -->
+        <div class="component-library-index__component">
+          <h3 class="component-library-index__component-title">Table</h3>
+          <p class="component-library-index__component-description">
+            Data grid component with sortable columns and customizable cell rendering.
+          </p>
+          <div class="component-library-index__component-example">
+            <div class="component-library-index__example-group">
+              <h4>Basic Table with Sortable Columns</h4>
+              <div style="border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden;">
+                <div class="aurora-table">
+                  <div class="aurora-table__container">
+                    <table class="aurora-table__table" role="table">
+                      <thead class="aurora-table__thead">
+                        <tr class="aurora-table__tr">
+                          <th class="aurora-table__th aurora-table__th--sortable" scope="col">
+                            <button type="button" class="aurora-table__sort-button" aria-label="Sort by Name" aria-sort="none">
+                              <span class="aurora-table__sort-label">Name</span>
+                              <span class="aurora-table__sort-icon aurora-table__sort-icon--inactive" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                            </button>
+                          </th>
+                          <th class="aurora-table__th aurora-table__th--sortable" scope="col">
+                            <button type="button" class="aurora-table__sort-button" aria-label="Sort by Description" aria-sort="none">
+                              <span class="aurora-table__sort-label">Description</span>
+                              <span class="aurora-table__sort-icon aurora-table__sort-icon--inactive" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                            </button>
+                          </th>
+                          <th class="aurora-table__th aurora-table__th--sortable" scope="col">
+                            <button type="button" class="aurora-table__sort-button" aria-label="Sort by Action" aria-sort="none">
+                              <span class="aurora-table__sort-label">Action</span>
+                              <span class="aurora-table__sort-icon aurora-table__sort-icon--inactive" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                            </button>
+                          </th>
+                          <th class="aurora-table__th aurora-table__th--sortable aurora-table__th--center" scope="col">
+                            <button type="button" class="aurora-table__sort-button" aria-label="Sort by Active" aria-sort="none">
+                              <span class="aurora-table__sort-label">Active</span>
+                              <span class="aurora-table__sort-icon aurora-table__sort-icon--inactive" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                            </button>
+                          </th>
+                          <th class="aurora-table__th aurora-table__th--sortable" scope="col">
+                            <button type="button" class="aurora-table__sort-button" aria-label="Sort by Status" aria-sort="none">
+                              <span class="aurora-table__sort-label">Status</span>
+                              <span class="aurora-table__sort-icon aurora-table__sort-icon--inactive" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                            </button>
+                          </th>
+                          <th class="aurora-table__th aurora-table__th--sortable" scope="col">
+                            <button type="button" class="aurora-table__sort-button" aria-label="Sort by Owner" aria-sort="none">
+                              <span class="aurora-table__sort-label">Owner</span>
+                              <span class="aurora-table__sort-icon aurora-table__sort-icon--inactive" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                            </button>
+                          </th>
+                          <th class="aurora-table__th aurora-table__th--sortable" scope="col">
+                            <button type="button" class="aurora-table__sort-button" aria-label="Sort by Locked By" aria-sort="none">
+                              <span class="aurora-table__sort-label">Locked By</span>
+                              <span class="aurora-table__sort-icon aurora-table__sort-icon--inactive" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                              </span>
+                            </button>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody class="aurora-table__tbody">
+                        <tr class="aurora-table__tr">
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td aurora-table__td--center">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                        </tr>
+                        <tr class="aurora-table__tr">
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td aurora-table__td--center">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                        </tr>
+                        <tr class="aurora-table__tr">
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td aurora-table__td--center">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                          <td class="aurora-table__td">Row</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="component-library-index__example-group">
+              <h4>Empty State</h4>
+              <div style="border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden;">
+                <div class="aurora-table">
+                  <div class="aurora-table__empty-state">
+                    <p>No data available</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="component-library-index__code-example">
+            <pre>&lt;Table
+  columns={[
+    { key: 'name', label: 'Name', sortable: true },
+    { key: 'description', label: 'Description', sortable: true },
+    { key: 'status', label: 'Status', sortable: true },
+  ]}
+  data={tableData}
+  onSort={(columnKey, direction) => handleSort(columnKey, direction)}
+  sortColumn={sortedColumn}
+  sortDirection={sortDirection}
+/&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigation -->
+      <nav class="component-library-index__navigation">
+        <h3>Quick Navigation</h3>
+        <ul>
+          <li><a href="#base-components">Base Components</a></li>
+          <li><a href="#form-components">Form Components</a></li>
+          <li><a href="#layout-components">Layout Components</a></li>
+        </ul>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
+

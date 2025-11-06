@@ -1,0 +1,133 @@
+graph TB
+    subgraph "Client Layer"
+        FE[React.js Frontend<br/>Component-based UI]
+    end
+    
+    subgraph "Security Layer - Multi-Layer Security Architecture"
+        SEC1[Network Security<br/>Firewall, DDoS Protection]
+        SEC2[Application Security<br/>Input Validation, XSS/CSRF]
+        SEC3[Auth & Authorization<br/>MFA, RBAC, SSO]
+        SEC4[Data Security<br/>Encryption, Key Management]
+        SEC5[Monitoring & Compliance<br/>SIEM, Audit Logging]
+        SEC6[AI/MCP Security<br/>API Gateway, Rate Limiting]
+    end
+    
+    subgraph "Middleware Layer - Node.js"
+        subgraph "Layer 1: API Gateway & Routing"
+            GW[API Gateway<br/>Express.js/Fastify<br/>Routing, Load Balancing]
+        end
+        
+        subgraph "Layer 2: Integration & Orchestration"
+            ORCH[Integration Layer<br/>Axios, Service Orchestration<br/>AD/LDAP, AI/MCP Integration]
+        end
+        
+        subgraph "Layer 3: Authentication & Authorization"
+            AUTH[Auth Middleware<br/>Passport.js, JWT<br/>AD/LDAP, RBAC]
+        end
+        
+        subgraph "Layer 4: Security & Protection"
+            PROT[Security Services<br/>Rate Limiting, Validation<br/>CORS, Helmet]
+        end
+        
+        subgraph "Layer 5: Caching & Performance"
+            CACHE[Performance Layer<br/>Redis, Connection Pooling<br/>Compression, Deduplication]
+        end
+        
+        subgraph "Layer 6: Communication & Messaging"
+            COMM[Messaging<br/>REST, WebSocket<br/>Message Queues]
+        end
+        
+        subgraph "Layer 7: Logging & Monitoring"
+            LOG[Observability<br/>Winston/Pino, Metrics<br/>Distributed Tracing]
+        end
+        
+        subgraph "Layer 8: Error Handling & Resilience"
+            ERR[Resilience<br/>Circuit Breaker, Retry<br/>Graceful Degradation]
+        end
+        
+        subgraph "Layer 9: Configuration & Environment"
+            CONFIG[Config Management<br/>dotenv, Feature Flags<br/>Secrets Management]
+        end
+        
+        subgraph "Layer 10: Development & Deployment"
+            DEPLOY[Deployment<br/>Docker, Kubernetes<br/>CI/CD, Process Mgmt]
+        end
+    end
+    
+    subgraph "AI/MCP Integration Layer"
+        AI[AI Services<br/>Intelligent Automation<br/>NLP, Analytics]
+        MCP[MCP Servers<br/>Figma MCP<br/>Design Integration]
+    end
+    
+    subgraph "Backend Layer"
+        API[.NET Core APIs<br/>Business Services<br/>Core Processing]
+    end
+    
+    subgraph "Data Layer"
+        DB[(SQL Server Enterprise<br/>Data Persistence<br/>Encryption)]
+        REDIS[(Redis<br/>Caching<br/>Session Store)]
+    end
+    
+    subgraph "External Services"
+        AD[Active Directory<br/>LDAP Server<br/>Authentication]
+    end
+    
+    FE -->|HTTPS Requests| SEC1
+    SEC1 --> SEC2
+    SEC2 --> SEC3
+    SEC3 --> GW
+    GW --> SEC6
+    SEC6 --> ORCH
+    ORCH --> AUTH
+    AUTH --> PROT
+    PROT --> CACHE
+    CACHE --> COMM
+    COMM --> LOG
+    LOG --> ERR
+    ERR --> CONFIG
+    CONFIG --> DEPLOY
+    
+    ORCH -->|Service Calls| API
+    ORCH -->|Auth Integration| AD
+    ORCH -->|AI Services| AI
+    ORCH -->|MCP Services| MCP
+    
+    AUTH -->|Validate| AD
+    AUTH -->|Session Store| REDIS
+    
+    CACHE -->|Cache Data| REDIS
+    COMM -->|Async Messages| REDIS
+    
+    API -->|Data Operations| DB
+    API -->|Cache Lookup| REDIS
+    
+    LOG -->|Metrics & Logs| SEC5
+    ERR -->|Error Handling| SEC5
+    
+    DEPLOY -->|Containerization| API
+    DEPLOY -->|Orchestration| GW
+    
+    style FE fill:#61dafb,stroke:#333,stroke-width:2px
+    style GW fill:#68a063,stroke:#333,stroke-width:2px
+    style ORCH fill:#68a063,stroke:#333,stroke-width:2px
+    style AUTH fill:#68a063,stroke:#333,stroke-width:2px
+    style PROT fill:#68a063,stroke:#333,stroke-width:2px
+    style CACHE fill:#68a063,stroke:#333,stroke-width:2px
+    style COMM fill:#68a063,stroke:#333,stroke-width:2px
+    style LOG fill:#68a063,stroke:#333,stroke-width:2px
+    style ERR fill:#68a063,stroke:#333,stroke-width:2px
+    style CONFIG fill:#68a063,stroke:#333,stroke-width:2px
+    style DEPLOY fill:#68a063,stroke:#333,stroke-width:2px
+    style API fill:#512bd4,stroke:#333,stroke-width:2px
+    style DB fill:#cc2927,stroke:#333,stroke-width:2px
+    style REDIS fill:#dc382d,stroke:#333,stroke-width:2px
+    style AD fill:#0078d4,stroke:#333,stroke-width:2px
+    style AI fill:#ff6b6b,stroke:#333,stroke-width:2px
+    style MCP fill:#ff6b6b,stroke:#333,stroke-width:2px
+    style SEC1 fill:#ffd700,stroke:#333,stroke-width:2px
+    style SEC2 fill:#ffd700,stroke:#333,stroke-width:2px
+    style SEC3 fill:#ffd700,stroke:#333,stroke-width:2px
+    style SEC4 fill:#ffd700,stroke:#333,stroke-width:2px
+    style SEC5 fill:#ffd700,stroke:#333,stroke-width:2px
+    style SEC6 fill:#ffd700,stroke:#333,stroke-width:2px
+

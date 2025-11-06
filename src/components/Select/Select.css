@@ -1,0 +1,131 @@
+.aurora-select-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.aurora-select-field-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.aurora-select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  padding-right: 2.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #1f2937;
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  outline: none;
+  box-sizing: border-box;
+  appearance: none;
+  background-image: none;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.aurora-select--with-icon {
+  padding-right: 4rem;
+}
+
+.aurora-select:focus {
+  border-color: #6b46c1;
+  box-shadow: 0 0 0 3px rgba(107, 70, 193, 0.1);
+}
+
+.aurora-select--error {
+  border-color: #dc2626;
+}
+
+.aurora-select--error:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.aurora-select__arrow {
+  position: absolute;
+  right: 1rem;
+  pointer-events: none;
+  color: var(--color-primary-dark-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aurora-select--with-icon .aurora-select__arrow {
+  right: 2.5rem;
+}
+
+.aurora-select__icon-right {
+  position: absolute;
+  right: 1rem;
+  pointer-events: none;
+  color: var(--color-primary-dark-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aurora-select__error {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #dc2626;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Sizes */
+.aurora-select--small {
+  padding: 0.5rem 0.75rem;
+  padding-right: 2rem;
+  font-size: 0.875rem;
+  min-height: 36px;
+}
+
+.aurora-select--small.aurora-select--with-icon {
+  padding-right: 3.5rem;
+}
+
+.aurora-select--large {
+  padding: 1rem 1.25rem;
+  padding-right: 3rem;
+  font-size: 1.125rem;
+  min-height: 48px;
+}
+
+.aurora-select--large.aurora-select--with-icon {
+  padding-right: 4.5rem;
+}
+
+.aurora-select:disabled {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .aurora-select {
+    border-width: 2px;
+  }
+
+  .aurora-select:focus {
+    border-width: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-select {
+    transition: none;
+  }
+}
+

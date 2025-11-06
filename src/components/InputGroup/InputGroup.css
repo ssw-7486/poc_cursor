@@ -1,0 +1,37 @@
+.aurora-input-group {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.aurora-input-group--two-column {
+  grid-template-columns: 1fr 1fr;
+}
+
+.aurora-input-group--three-column {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.aurora-input-group__left,
+.aurora-input-group__middle,
+.aurora-input-group__right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .aurora-input-group--two-column,
+  .aurora-input-group--three-column {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .aurora-input-group {
+    gap: 2rem;
+  }
+}
+

@@ -1,0 +1,109 @@
+.aurora-configuration {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-neutral-medium);
+}
+
+/* Override AppHeader background to light grey for configuration page */
+.aurora-configuration .aurora-app-header {
+  background-color: var(--color-white-grayish);
+  color: var(--color-primary-dark-dark);
+}
+
+.aurora-configuration .aurora-app-header__app-name {
+  color: var(--color-primary-dark-dark);
+}
+
+.aurora-configuration .aurora-app-header__action {
+  color: var(--color-primary-dark-dark);
+}
+
+.aurora-configuration .aurora-app-header__action:hover {
+  background-color: rgba(59, 52, 81, 0.1);
+}
+
+.aurora-configuration .aurora-app-header__logo {
+  background-color: var(--color-primary-dark-dark);
+}
+
+.aurora-configuration .aurora-app-header__logo .aurora-icon {
+  color: var(--color-white-pure);
+}
+
+.aurora-configuration .aurora-app-header__search .aurora-input {
+  background-color: var(--color-white-pure);
+  color: var(--color-primary-dark-darkest);
+}
+
+.aurora-configuration__main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.aurora-configuration__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.aurora-configuration__form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.aurora-configuration__table-section {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* Table row link styling */
+.aurora-configuration__table-row-link {
+  background: none;
+  border: none;
+  color: var(--color-primary-dark-dark);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  outline: none;
+}
+
+.aurora-configuration__table-row-link:hover {
+  color: var(--color-primary-dark-darkest);
+}
+
+.aurora-configuration__table-row-link:focus-visible {
+  outline: 2px solid var(--color-primary-dark-dark);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .aurora-configuration__main {
+    padding: 1rem;
+  }
+
+  .aurora-configuration__form-section {
+    gap: 0.5rem;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .aurora-configuration__table-row-link {
+    font-weight: 600;
+  }
+}
+

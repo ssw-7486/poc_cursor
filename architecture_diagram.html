@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POC_cursor Architecture Diagram</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .instructions {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #0066cc;
+        }
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 5px 0;
+        }
+        .mermaid {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>POC_cursor Architecture Diagram</h1>
+        
+        <div class="instructions">
+            <h3>Export Instructions:</h3>
+            <ol>
+                <li><strong>Method 1 - Browser Export:</strong> Right-click on the diagram below and select "Save image as..." or use browser developer tools to export</li>
+                <li><strong>Method 2 - Screenshot:</strong> Use your operating system's screenshot tool (Cmd+Shift+4 on Mac, Windows+Shift+S on Windows)</li>
+                <li><strong>Method 3 - Print to PDF/PNG:</strong> Press Cmd+P (Mac) or Ctrl+P (Windows) and choose "Save as PDF" or use a print-to-image tool</li>
+                <li><strong>Method 4 - Use Python Script:</strong> Run the generate_diagram.py script to generate a high-quality PNG file</li>
+            </ol>
+        </div>
+        
+        <div class="mermaid">
+graph TB
+    subgraph "Client Layer"
+        FE[React.js Frontend<br/>Component-based UI]
+    end
+    
+    subgraph "Security Layer - Multi-Layer Security Architecture"
+        SEC1[Network Security<br/>Firewall, DDoS Protection]
+        SEC2[Application Security<br/>Input Validation, XSS/CSRF]
+        SEC3[Auth & Authorization<br/>MFA, RBAC, SSO]
+        SEC4[Data Security<br/>Encryption, Key Management]
+        SEC5[Monitoring & Compliance<br/>SIEM, Audit Logging]
+        SEC6[AI/MCP Security<br/>API Gateway, Rate Limiting]
+    end
+    
+    subgraph "Middleware Layer - Node.js"
+        subgraph "Layer 1: API Gateway & Routing"
+            GW[API Gateway<br/>Express.js/Fastify<br/>Routing, Load Balancing]
+        end
+        
+        subgraph "Layer 2: Integration & Orchestration"
+            ORCH[Integration Layer<br/>Axios, Service Orchestration<br/>AD/LDAP, AI/MCP Integration]
+        end
+        
+        subgraph "Layer 3: Authentication & Authorization"
+            AUTH[Auth Middleware<br/>Passport.js, JWT<br/>AD/LDAP, RBAC]
+        end
+        
+        subgraph "Layer 4: Security & Protection"
+            PROT[Security Services<br/>Rate Limiting, Validation<br/>CORS, Helmet]
+        end
+        
+        subgraph "Layer 5: Caching & Performance"
+            CACHE[Performance Layer<br/>Redis, Connection Pooling<br/>Compression, Deduplication]
+        end
+        
+        subgraph "Layer 6: Communication & Messaging"
+            COMM[Messaging<br/>REST, WebSocket<br/>Message Queues]
+        end
+        
+        subgraph "Layer 7: Logging & Monitoring"
+            LOG[Observability<br/>Winston/Pino, Metrics<br/>Distributed Tracing]
+        end
+        
+        subgraph "Layer 8: Error Handling & Resilience"
+            ERR[Resilience<br/>Circuit Breaker, Retry<br/>Graceful Degradation]
+        end
+        
+        subgraph "Layer 9: Configuration & Environment"
+            CONFIG[Config Management<br/>dotenv, Feature Flags<br/>Secrets Management]
+        end
+        
+        subgraph "Layer 10: Development & Deployment"
+            DEPLOY[Deployment<br/>Docker, Kubernetes<br/>CI/CD, Process Mgmt]
+        end
+    end
+    
+    subgraph "AI/MCP Integration Layer"
+        AI[AI Services<br/>Intelligent Automation<br/>NLP, Analytics]
+        MCP[MCP Servers<br/>Figma MCP<br/>Design Integration]
+    end
+    
+    subgraph "Backend Layer"
+        API[.NET Core APIs<br/>Business Services<br/>Core Processing]
+    end
+    
+    subgraph "Data Layer"
+        DB[(SQL Server Enterprise<br/>Data Persistence<br/>Encryption)]
+        REDIS[(Redis<br/>Caching<br/>Session Store)]
+    end
+    
+    subgraph "External Services"
+        AD[Active Directory<br/>LDAP Server<br/>Authentication]
+    end
+    
+    FE -->|HTTPS Requests| SEC1
+    SEC1 --> SEC2
+    SEC2 --> SEC3
+    SEC3 --> GW
+    GW --> SEC6
+    SEC6 --> ORCH
+    ORCH --> AUTH
+    AUTH --> PROT
+    PROT --> CACHE
+    CACHE --> COMM
+    COMM --> LOG
+    LOG --> ERR
+    ERR --> CONFIG
+    CONFIG --> DEPLOY
+    
+    ORCH -->|Service Calls| API
+    ORCH -->|Auth Integration| AD
+    ORCH -->|AI Services| AI
+    ORCH -->|MCP Services| MCP
+    
+    AUTH -->|Validate| AD
+    AUTH -->|Session Store| REDIS
+    
+    CACHE -->|Cache Data| REDIS
+    COMM -->|Async Messages| REDIS
+    
+    API -->|Data Operations| DB
+    API -->|Cache Lookup| REDIS
+    
+    LOG -->|Metrics & Logs| SEC5
+    ERR -->|Error Handling| SEC5
+    
+    DEPLOY -->|Containerization| API
+    DEPLOY -->|Orchestration| GW
+    
+    style FE fill:#61dafb,stroke:#333,stroke-width:2px
+    style GW fill:#68a063,stroke:#333,stroke-width:2px
+    style ORCH fill:#68a063,stroke:#333,stroke-width:2px
+    style AUTH fill:#68a063,stroke:#333,stroke-width:2px
+    style PROT fill:#68a063,stroke:#333,stroke-width:2px
+    style CACHE fill:#68a063,stroke:#333,stroke-width:2px
+    style COMM fill:#68a063,stroke:#333,stroke-width:2px
+    style LOG fill:#68a063,stroke:#333,stroke-width:2px
+    style ERR fill:#68a063,stroke:#333,stroke-width:2px
+    style CONFIG fill:#68a063,stroke:#333,stroke-width:2px
+    style DEPLOY fill:#68a063,stroke:#333,stroke-width:2px
+    style API fill:#512bd4,stroke:#333,stroke-width:2px
+    style DB fill:#cc2927,stroke:#333,stroke-width:2px
+    style REDIS fill:#dc382d,stroke:#333,stroke-width:2px
+    style AD fill:#0078d4,stroke:#333,stroke-width:2px
+    style AI fill:#ff6b6b,stroke:#333,stroke-width:2px
+    style MCP fill:#ff6b6b,stroke:#333,stroke-width:2px
+    style SEC1 fill:#ffd700,stroke:#333,stroke-width:2px
+    style SEC2 fill:#ffd700,stroke:#333,stroke-width:2px
+    style SEC3 fill:#ffd700,stroke:#333,stroke-width:2px
+    style SEC4 fill:#ffd700,stroke:#333,stroke-width:2px
+    style SEC5 fill:#ffd700,stroke:#333,stroke-width:2px
+    style SEC6 fill:#ffd700,stroke:#333,stroke-width:2px
+        </div>
+    </div>
+    
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
+

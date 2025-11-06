@@ -1,0 +1,105 @@
+.aurora-navigation-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 2rem;
+  background-color: var(--color-neutral-lightest);
+  border-bottom: 1px solid var(--color-neutral-medium);
+  color: var(--color-primary-dark-dark);
+  min-height: 48px;
+}
+
+.aurora-navigation-bar__list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.5rem;
+}
+
+.aurora-navigation-bar__item {
+  position: relative;
+}
+
+.aurora-navigation-bar__link {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-primary-dark-dark);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  transition: color 0.2s ease-in-out;
+  outline: none;
+}
+
+.aurora-navigation-bar__link:hover {
+  color: var(--color-primary-dark-darkest);
+}
+
+.aurora-navigation-bar__link:focus-visible {
+  outline: 2px solid var(--color-primary-dark-dark);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.aurora-navigation-bar__right {
+  display: flex;
+  align-items: center;
+}
+
+.aurora-navigation-bar__recently-used {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-primary-dark-dark);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  transition: color 0.2s ease-in-out;
+  outline: none;
+}
+
+.aurora-navigation-bar__recently-used:hover {
+  color: var(--color-primary-dark-darkest);
+}
+
+.aurora-navigation-bar__recently-used:focus-visible {
+  outline: 2px solid var(--color-primary-dark-dark);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .aurora-navigation-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .aurora-navigation-bar__list {
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    width: 100%;
+  }
+
+  .aurora-navigation-bar__right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .aurora-navigation-bar {
+    border-bottom-width: 2px;
+  }
+
+  .aurora-navigation-bar__link:focus-visible,
+  .aurora-navigation-bar__recently-used:focus-visible {
+    outline-width: 3px;
+  }
+}
+

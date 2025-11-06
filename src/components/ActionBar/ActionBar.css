@@ -1,0 +1,56 @@
+.aurora-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-neutral-medium);
+}
+
+.aurora-action-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.aurora-action-bar__button {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+.aurora-action-bar__search {
+  flex-shrink: 0;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+.aurora-action-bar__search-input {
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .aurora-action-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .aurora-action-bar__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .aurora-action-bar__search {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .aurora-action-bar {
+    border-bottom-width: 2px;
+  }
+}
+

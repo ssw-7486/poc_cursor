@@ -1,0 +1,48 @@
+.aurora-login-form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem; /* Horizontal padding for consistency */
+}
+
+.aurora-login-form__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 2.5rem 0; /* Increased spacing to match design */
+  text-align: center;
+}
+
+.aurora-login-form__error {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  color: #dc2626;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.aurora-login-form__submit {
+  margin-top: 1.5rem; /* Increased spacing to match design */
+  margin-bottom: 1rem;
+}
+
+.aurora-login-form__forgot-password {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .aurora-login-form__title {
+    font-weight: 700;
+  }
+
+  .aurora-login-form__error {
+    border-width: 2px;
+  }
+}
+

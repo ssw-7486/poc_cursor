@@ -1,0 +1,22 @@
+.aurora-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.aurora-label--required .aurora-label__asterisk {
+  color: #dc2626;
+  margin-left: 0.25rem;
+  font-weight: 600;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .aurora-label {
+    font-weight: 600;
+  }
+}
+

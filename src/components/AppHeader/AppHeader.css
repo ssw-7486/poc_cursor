@@ -1,0 +1,118 @@
+.aurora-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+  background-color: var(--color-primary-dark-darkest);
+  color: var(--color-white-pure);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  min-height: 60px;
+  gap: 1rem;
+}
+
+.aurora-app-header__left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.aurora-app-header__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: var(--color-primary-dark-medium);
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.aurora-app-header__app-name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-white-pure);
+}
+
+.aurora-app-header__center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.aurora-app-header__search {
+  width: 100%;
+  max-width: 400px;
+}
+
+.aurora-app-header__right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.aurora-app-header__action {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: none;
+  border: none;
+  color: var(--color-white-pure);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out;
+  outline: none;
+}
+
+.aurora-app-header__action:hover {
+  opacity: 0.8;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.aurora-app-header__action:focus-visible {
+  outline: 2px solid var(--color-white-pure);
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .aurora-app-header {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .aurora-app-header__left {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .aurora-app-header__center {
+    order: 3;
+    width: 100%;
+    margin: 0.5rem 0;
+  }
+
+  .aurora-app-header__right {
+    width: 100%;
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .aurora-app-header {
+    border-bottom: 2px solid var(--color-white-pure);
+  }
+
+  .aurora-app-header__action:focus-visible {
+    outline-width: 3px;
+  }
+}
+

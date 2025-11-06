@@ -1,0 +1,225 @@
+.component-library-index {
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #1f2937;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.6;
+}
+
+.component-library-index__header {
+  background: linear-gradient(135deg, #6b46c1 0%, #4c1d95 100%);
+  color: #ffffff;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.component-library-index__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+}
+
+.component-library-index__subtitle {
+  font-size: 1.125rem;
+  margin: 0;
+  opacity: 0.95;
+}
+
+.component-library-index__main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.component-library-index__section {
+  margin-bottom: 4rem;
+  scroll-margin-top: 2rem;
+}
+
+.component-library-index__section-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 0.5rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.component-library-index__section-description {
+  font-size: 1rem;
+  color: #6b7280;
+  margin: 0 0 2rem 0;
+}
+
+.component-library-index__component {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.component-library-index__component-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 0.5rem 0;
+}
+
+.component-library-index__component-description {
+  font-size: 0.9375rem;
+  color: #6b7280;
+  margin: 0 0 1.5rem 0;
+}
+
+.component-library-index__component-example {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.component-library-index__example-group {
+  margin-bottom: 1.5rem;
+}
+
+.component-library-index__example-group:last-child {
+  margin-bottom: 0;
+}
+
+.component-library-index__example-group h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 0.75rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.component-library-index__example-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.component-library-index__code-example {
+  background-color: #1f2937;
+  border-radius: 6px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.component-library-index__code-example pre {
+  margin: 0;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro',
+    monospace;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.component-library-index__code-example code {
+  color: #e5e7eb;
+  white-space: pre;
+}
+
+.component-library-index__navigation {
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 3rem;
+}
+
+.component-library-index__navigation h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 1rem 0;
+}
+
+.component-library-index__navigation ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.component-library-index__navigation li {
+  margin: 0;
+}
+
+.component-library-index__navigation a {
+  color: #6b46c1;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.component-library-index__navigation a:hover {
+  background-color: #f3f4f6;
+  text-decoration: underline;
+}
+
+.component-library-index__navigation a:focus-visible {
+  outline: 2px solid #6b46c1;
+  outline-offset: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .component-library-index__header {
+    padding: 2rem 1rem;
+  }
+
+  .component-library-index__title {
+    font-size: 2rem;
+  }
+
+  .component-library-index__subtitle {
+    font-size: 1rem;
+  }
+
+  .component-library-index__main {
+    padding: 1rem;
+  }
+
+  .component-library-index__component {
+    padding: 1.5rem;
+  }
+
+  .component-library-index__example-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .component-library-index__navigation ul {
+    flex-direction: column;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .component-library-index__component {
+    border-width: 2px;
+  }
+
+  .component-library-index__section-title {
+    border-bottom-width: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .component-library-index__navigation a {
+    transition: none;
+  }
+}
+

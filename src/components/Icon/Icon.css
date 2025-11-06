@@ -1,0 +1,49 @@
+.aurora-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.aurora-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Sizes */
+.aurora-icon--small {
+  width: 14px;
+  height: 14px;
+}
+
+.aurora-icon--medium {
+  width: 16px;
+  height: 16px;
+}
+
+.aurora-icon--large {
+  width: 24px;
+  height: 24px;
+}
+
+/* Specific icon styles */
+.aurora-icon--question {
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  padding: 2px;
+}
+
+.aurora-icon--caret-down {
+  margin-left: 0.25rem;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .aurora-icon--question {
+    border-width: 2px;
+  }
+}
+

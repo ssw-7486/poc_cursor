@@ -1,0 +1,172 @@
+.aurora-table {
+  width: 100%;
+  border: 1px solid var(--color-neutral-medium);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--color-white-pure);
+}
+
+.aurora-table__container {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 600px;
+}
+
+.aurora-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.aurora-table__thead {
+  background-color: var(--color-neutral-lightest);
+  border-bottom: 2px solid var(--color-neutral-medium);
+}
+
+.aurora-table__tr {
+  border-bottom: 1px solid var(--color-neutral-medium);
+}
+
+.aurora-table__tr:last-child {
+  border-bottom: none;
+}
+
+.aurora-table__th {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary-dark-dark);
+  white-space: nowrap;
+}
+
+.aurora-table__th--center {
+  text-align: center;
+}
+
+.aurora-table__th--right {
+  text-align: right;
+}
+
+.aurora-table__th--sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.aurora-table__th--sortable:hover {
+  background-color: var(--color-neutral-light);
+}
+
+.aurora-table__sort-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  outline: none;
+}
+
+.aurora-table__sort-button:focus-visible {
+  outline: 2px solid var(--color-primary-dark-dark);
+  outline-offset: -2px;
+  border-radius: 2px;
+}
+
+.aurora-table__sort-label {
+  flex: 1;
+}
+
+.aurora-table__sort-icon {
+  flex-shrink: 0;
+  color: var(--color-primary-dark-medium);
+  transition: color 0.2s ease-in-out;
+}
+
+.aurora-table__sort-icon--inactive {
+  opacity: 0.4;
+}
+
+.aurora-table__th--sorted .aurora-table__sort-icon {
+  color: var(--color-primary-dark-dark);
+  opacity: 1;
+}
+
+.aurora-table__header-label {
+  display: block;
+}
+
+.aurora-table__tbody {
+  background-color: var(--color-white-pure);
+}
+
+.aurora-table__tbody .aurora-table__tr:hover {
+  background-color: var(--color-neutral-lightest);
+}
+
+.aurora-table__td {
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--color-primary-dark-dark);
+  border-bottom: 1px solid var(--color-neutral-light);
+}
+
+.aurora-table__td--center {
+  text-align: center;
+}
+
+.aurora-table__td--right {
+  text-align: right;
+}
+
+.aurora-table__empty-state {
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--color-primary-dark-medium);
+}
+
+.aurora-table__empty-state p {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .aurora-table {
+    border-width: 2px;
+  }
+
+  .aurora-table__thead {
+    border-bottom-width: 3px;
+  }
+
+  .aurora-table__sort-button:focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-table__sort-icon {
+    transition: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .aurora-table__container {
+    max-height: 400px;
+  }
+
+  .aurora-table__th,
+  .aurora-table__td {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+

@@ -1,0 +1,128 @@
+/* ============================================
+   Aurora Design System - Color Palette
+   ============================================
+   
+   This file contains the complete color palette for the Aurora application.
+   Colors are organized by category and can be used throughout the application
+   via CSS custom properties (variables).
+   
+   Usage example:
+   color: var(--color-primary-dark-darkest);
+   background-color: var(--color-neutral-medium);
+*/
+
+:root {
+  /* ============================================
+     Primary - Dark Colors
+     ============================================ */
+  --color-primary-dark-darkest: #110728;
+  --color-primary-dark-dark: #3B3451;
+  --color-primary-dark-medium: #716A7F;
+  --color-primary-dark-light: #A19DA9;
+  --color-primary-dark-lightest: #CECCD4;
+
+  /* ============================================
+     Secondary - Dark Colors (Pink/Rose)
+     ============================================ */
+  --color-secondary-dark-darkest: #EB808F;
+  --color-secondary-dark-dark: #EF98A4;
+  --color-secondary-dark-medium: #F2B2BD;
+  --color-secondary-dark-light: #F7CCD3;
+  --color-secondary-dark-lightest: #FAE6E8;
+
+  /* ============================================
+     Neutral Colors (Off-white to Light Gray)
+     ============================================ */
+  --color-neutral-darkest: #F4F1ED;
+  --color-neutral-darker: #F6F5F1;
+  --color-neutral-medium: #F8F7F4;
+  --color-neutral-light: #FBF9F8;
+  --color-neutral-lightest: #FDFCFB;
+
+  /* ============================================
+     Black Colors
+     ============================================ */
+  --color-black-pure: #000000;
+  --color-black-dark: #1F1F1F;
+  --color-black-medium: #979797;
+  --color-black-light: #DFDCDC;
+
+  /* ============================================
+     White Colors
+     ============================================ */
+  --color-white-yellowish: #FFFFF0;
+  --color-white-grayish: #F5F5F5;
+  --color-white-pure: #FFFFFF;
+
+  /* ============================================
+     Error Colors (Red)
+     ============================================ */
+  --color-error-bright: #DC143C;
+  --color-error-medium: #E34363;
+  --color-error-light: #EA728A;
+
+  /* ============================================
+     Success Colors (Teal/Green)
+     ============================================ */
+  --color-success-dark: #00916E;
+  --color-success-medium: #33A78B;
+  --color-success-light: #66BDA8;
+
+  /* ============================================
+     Additional Colors
+     ============================================ */
+  --color-additional-dark-blue-purple: #21123D;
+  --color-additional-light-pink: #F3A2AA;
+  --color-additional-medium-blue: #005FB8;
+
+  /* ============================================
+     Semantic Color Aliases
+     ============================================
+     These provide semantic naming for common use cases
+   */
+  --color-text-primary: var(--color-black-pure);
+  --color-text-secondary: var(--color-black-medium);
+  --color-text-light: var(--color-black-light);
+  --color-text-on-dark: var(--color-white-pure);
+  
+  --color-background-primary: var(--color-white-pure);
+  --color-background-secondary: var(--color-neutral-lightest);
+  --color-background-tertiary: var(--color-neutral-medium);
+  
+  --color-border-default: var(--color-black-light);
+  --color-border-focus: var(--color-primary-dark-dark);
+  
+  --color-error: var(--color-error-bright);
+  --color-success: var(--color-success-dark);
+  
+  --color-button-primary: var(--color-primary-dark-dark);
+  --color-button-primary-hover: var(--color-primary-dark-darkest);
+  --color-button-secondary: var(--color-secondary-dark-dark);
+  --color-button-secondary-hover: var(--color-secondary-dark-darkest);
+}
+
+/* ============================================
+   Base Application Styles
+   ============================================ */
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background-primary);
+  color: var(--color-text-primary);
+}
+

@@ -1,0 +1,11 @@
+.aurora-form-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.aurora-form-field:last-child {
+  margin-bottom: 0;
+}
+
